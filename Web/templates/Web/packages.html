@@ -7,7 +7,7 @@
 {% block og_description %}Choose a group, couples or family getaway and explore the packages within each experience.{% endblock %}
 {% block twitter_title %}Unwind Experiences | Unwind Africa{% endblock %}
 {% block twitter_description %}Choose a group, couples or family getaway and explore the packages within each experience.{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/secondary-experiences.css' %}?v=experiences-boat-20261126"><link rel="stylesheet" href="{% static 'css/package-experiences.css' %}?v=experience-categories-20261125">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/secondary-experiences.css' %}?v=experiences-boat-20261126"><link rel="stylesheet" href="{% static 'css/package-experiences.css' %}?v=experience-categories-20261125"><link rel="stylesheet" href="{% static 'css/experience-category-images.css' %}?v=20261204-hero">{% endblock %}
 {% block content %}
 <main class="experience-page experience-page--overview">
   <section class="experience-intro">
@@ -19,8 +19,8 @@
     </div>
     <figure class="experience-intro__image">
       <picture>
-        <source media="(max-width: 640px)" srcset="{% static 'assets/home/optimized/unwind-experiences-boat-mobile.webp' %}" type="image/webp">
-        <img src="{% static 'assets/home/optimized/unwind-experiences-boat-desktop.webp' %}" alt="Friends enjoying a boat cruise together on the water" width="1672" height="941" fetchpriority="high" decoding="async">
+        <source media="(max-width: 640px)" srcset="{% static 'assets/home/optimized/home-rest-mobile.webp' %}" type="image/webp">
+        <img src="{% static 'assets/home/optimized/home-rest-desktop.webp' %}" alt="Guests arriving together for an Unwind Africa experience" width="1672" height="941" fetchpriority="high" decoding="async">
       </picture>
       <figcaption>Your time, well spent.</figcaption>
     </figure>
@@ -33,15 +33,15 @@
     </header>
     <div class="experience-category-grid">
       {% for item in categories %}
-      <article class="experience-category-card">
+      <article class="experience-category-card{% if item.key == 'group' or item.key == 'couples' or item.key == 'family' or item.key == 'boat' %} experience-category-card--labelled-image{% endif %}">
         <a class="experience-category-card__image" href="{{ item.url }}" aria-label="Explore {{ item.name }}">
           <img src="{{ item.image }}" alt="{{ item.name }} experience" loading="lazy" decoding="async">
         </a>
         <div class="experience-category-card__body">
           <p class="experience-category-card__eyebrow">YOUR NEXT ESCAPE</p>
-          <h3>{{ item.name }}</h3>
+          {% if item.key != 'group' and item.key != 'couples' and item.key != 'family' and item.key != 'boat' %}<h3>{{ item.name }}</h3>{% endif %}
           <p>{{ item.description }}</p>
-          <a class="experience-category-card__link" href="{{ item.url }}">Explore {{ item.name }}</a>
+          <a class="experience-category-card__link" href="{{ item.url }}">{% if item.key == 'group' or item.key == 'couples' or item.key == 'family' or item.key == 'boat' %}Explore experience{% else %}Explore {{ item.name }}{% endif %}</a>
         </div>
       </article>
       {% empty %}

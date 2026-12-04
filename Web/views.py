@@ -828,21 +828,21 @@ def packages(request):
             'key': 'group',
             'name': 'Group Getaway',
             'description': 'Make a day of it with friends, colleagues or your favourite people.',
-            'image': 'assets/home/optimized/group-card.webp',
+            'image': 'assets/home/optimized/experience-categories/group.webp',
             'url': reverse('group_getaway_packages'),
         },
         {
             'key': 'couples',
             'name': 'Couples Getaway',
             'description': 'A little time away together, made for reconnecting and celebrating.',
-            'image': 'assets/home/optimized/couples-card.webp',
+            'image': 'assets/home/optimized/experience-categories/couples.webp',
             'url': reverse('experience_category', kwargs={'category': 'couples'}),
         },
         {
             'key': 'family',
             'name': 'Family Getaway',
             'description': 'Thoughtful escapes that bring the family together for time well spent.',
-            'image': 'assets/home/optimized/families-card.webp',
+            'image': 'assets/home/optimized/experience-categories/family.webp',
             'url': reverse('experience_category', kwargs={'category': 'family'}),
         },
         {
@@ -863,7 +863,7 @@ def packages(request):
             'key': 'boat',
             'name': 'Boat Cruise Specials',
             'description': 'Celebrate, reconnect or find a little calm out on the water.',
-            'image': 'assets/packages/boat-cruize.jpeg',
+            'image': 'assets/home/optimized/experience-categories/boat.webp',
             'url': reverse('experience_category', kwargs={'category': 'boat'}),
         },
     ]
@@ -907,7 +907,7 @@ def experience_category(request, category):
         'boat': {
             'name': 'Boat Cruise Specials',
             'intro': 'Set sail for romance, celebration or a peaceful escape. Choose a cruise style and ask us to shape the details around your occasion.',
-            'image': 'assets/packages/boat-cruize.jpeg',
+            'image': 'assets/home/optimized/unwind-experiences-boat-desktop.webp',
         },
     }
     details = category_content.get(category)
