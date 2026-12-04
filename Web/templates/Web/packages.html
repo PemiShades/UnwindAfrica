@@ -7,7 +7,7 @@
 {% block og_description %}Choose a group, couples or family getaway and explore the packages within each experience.{% endblock %}
 {% block twitter_title %}Unwind Experiences | Unwind Africa{% endblock %}
 {% block twitter_description %}Choose a group, couples or family getaway and explore the packages within each experience.{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/secondary-experiences.css' %}?v=experiences-boat-20261126"><link rel="stylesheet" href="{% static 'css/package-experiences.css' %}?v=experience-categories-20261125"><link rel="stylesheet" href="{% static 'css/experience-category-images.css' %}?v=20261204-hero">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/secondary-experiences.css' %}?v=experiences-boat-20261126"><link rel="stylesheet" href="{% static 'css/package-experiences.css' %}?v=experience-categories-20261125"><link rel="stylesheet" href="{% static 'css/experience-category-images.css' %}?v=20261204-uniform-cards">{% endblock %}
 {% block content %}
 <main class="experience-page experience-page--overview">
   <section class="experience-intro">
@@ -33,13 +33,13 @@
     </header>
     <div class="experience-category-grid">
       {% for item in categories %}
-      <article class="experience-category-card{% if item.key == 'group' or item.key == 'couples' or item.key == 'family' or item.key == 'boat' %} experience-category-card--labelled-image{% endif %}">
+      <article class="experience-category-card{% if item.key == 'group' or item.key == 'couples' or item.key == 'family' or item.key == 'boat' %} experience-category-card--labelled-image{% endif %}{% if item.key == 'boat' %} experience-category-card--boat{% endif %}">
         <a class="experience-category-card__image" href="{{ item.url }}" aria-label="Explore {{ item.name }}">
           <img src="{{ item.image }}" alt="{{ item.name }} experience" loading="lazy" decoding="async">
         </a>
         <div class="experience-category-card__body">
           <p class="experience-category-card__eyebrow">YOUR NEXT ESCAPE</p>
-          {% if item.key != 'group' and item.key != 'couples' and item.key != 'family' and item.key != 'boat' %}<h3>{{ item.name }}</h3>{% endif %}
+          {% if item.key == 'urs' or item.key == 'corporate' %}<p class="experience-category-card__name">{{ item.name }}</p>{% endif %}
           <p>{{ item.description }}</p>
           <a class="experience-category-card__link" href="{{ item.url }}">{% if item.key == 'group' or item.key == 'couples' or item.key == 'family' or item.key == 'boat' %}Explore experience{% else %}Explore {{ item.name }}{% endif %}</a>
         </div>
